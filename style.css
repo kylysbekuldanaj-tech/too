@@ -1,0 +1,454 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #fafafa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.todo-container {
+    display: flex;
+    width: 1000px;
+    height: 650px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+/* --- БҮЙІРЛІК МӘЗІР (SIDEBAR) --- */
+.sidebar {
+    width: 280px;
+    background-color: #faf9f8;
+    border-right: 1px solid #f0f0f0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    z-index: 999;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.avatar {
+    width: 28px;
+    height: 28px;
+    background-color: #e44232;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.user-email {
+    font-size: 13px;
+    color: #333;
+    font-weight: 500;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: none;
+    border: none;
+    padding: 10px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 14px;
+    color: #444;
+    transition: 0.2s;
+    width: 100%;
+}
+
+.menu-item:hover, .menu-item.active {
+    background-color: #eeeeee;
+}
+
+/* БАЙЛАНЫС БӨЛІМІ (ФУТЕР) */
+.contact-section {
+    background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: auto;
+    margin-bottom: 15px;
+}
+
+.contact-title {
+    font-size: 13px;
+    font-weight: bold;
+    color: #1e293b;
+    margin-bottom: 5px;
+}
+
+.contact-text {
+    font-size: 11px;
+    color: #64748b;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.whatsapp-btn { background-color: #e8fbe8; color: #128c7e; }
+.whatsapp-btn:hover { background-color: #25d366; color: white; }
+
+.telegram-btn { background-color: #e0f2fe; color: #0369a1; }
+.telegram-btn:hover { background-color: #0ea5e9; color: white; }
+
+.logout-section {
+    border-top: 1px solid #f0f0f0;
+    padding-top: 10px;
+}
+
+.logout-btn {
+    background: none;
+    border: none;
+    color: #b91c1c;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* --- НЕГІЗГІ БӨЛІМ --- */
+.main-content {
+    flex: 1;
+    padding: 40px 50px;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+}
+
+h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #202020;
+}
+
+/* ТАПСЫРМАЛАР ТІЗІМІ */
+.tasks-list {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.task-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.01);
+}
+
+.task-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.task-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.priority-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.priority-Высокий { background-color: #ef4444; }
+.priority-Средний { background-color: #3b82f6; }
+.priority-Низкий { background-color: #94a3b8; }
+
+.task-text { font-size: 14px; font-weight: 500; color: #202020; }
+.task-desc-text { font-size: 12px; color: #666; padding-left: 20px; }
+
+.task-meta {
+    display: flex;
+    gap: 12px;
+    font-size: 11px;
+    color: #888;
+    padding-left: 20px;
+    margin-top: 4px;
+}
+
+.task-meta span { display: flex; align-items: center; gap: 4px; }
+
+.delete-task-btn {
+    background: none;
+    border: none;
+    color: #ef4444;
+    cursor: pointer;
+    font-size: 14px;
+    opacity: 0.6;
+    transition: 0.2s;
+}
+
+.delete-task-btn:hover { opacity: 1; }
+
+/* ТАПСЫРМА ҚОСУ ФОРМАСЫ */
+.add-task-container {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    background: #fff;
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.add-task-container input[type="text"] {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+#task-title { font-weight: 500; color: #202020; }
+#task-desc { font-size: 13px; color: #666; margin-bottom: 15px; }
+
+/* Микрофон батырмасы */
+.voice-btn {
+    background: #f1f5f9;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    color: #475569;
+    transition: 0.2s;
+}
+
+.voice-btn.recording {
+    background: #ef4444;
+    color: white;
+    animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.task-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 12px;
+}
+
+.action-buttons-left {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    background: none;
+    border: 1px solid #e0e0e0;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #555;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.action-btn:hover { background-color: #f5f5f5; }
+
+.priority-select {
+    border: 1px solid #e0e0e0;
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #555;
+    outline: none;
+    background: white;
+    cursor: pointer;
+}
+
+.action-buttons-right {
+    display: flex;
+    gap: 10px;
+}
+
+.cancel-btn {
+    background: #f5f5f5;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.submit-btn {
+    background: #de4c4a;
+    border: none;
+    color: white;
+    padding: 7px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.submit-btn:hover { background: #b83c3a; }
+
+/* МОБИЛЬДІ HEADER (Компьютерде жасырын) */
+.mobile-header {
+    display: none;
+}
+
+/* --- МОБИЛЬДІ НҰСҚА АДАПТИВТІЛІГІ (MEDIA QUERIES) --- */
+@media (max-width: 768px) {
+    body {
+        display: block;
+        height: auto;
+        padding-top: 50px;
+    }
+
+    .mobile-header {
+        display: flex;
+        width: 100%;
+        height: 50px;
+        background-color: #de4c4a;
+        color: white;
+        align-items: center;
+        padding: 0 15px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .menu-toggle-btn {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 20px;
+        cursor: pointer;
+    }
+
+    .mobile-logo {
+        font-size: 18px;
+        font-weight: bold;
+        margin-left: 15px;
+    }
+
+    .todo-container {
+        width: 100%;
+        height: calc(100vh - 50px);
+        border-radius: 0;
+        box-shadow: none;
+        position: relative;
+    }
+
+    /* Мәзірді экранның сол жақ сыртына жасыру */
+    .sidebar {
+        position: fixed;
+        top: 50px;
+        left: -280px;
+        width: 280px;
+        height: calc(100vh - 50px);
+        transition: 0.3s ease;
+        box-shadow: 5px 0 15px rgba(0,0,0,0.1);
+        background-color: #faf9f8;
+    }
+
+    /* Мәзір ашылғанда осы класс қосылады */
+    .sidebar.open {
+        left: 0;
+    }
+
+    /* Мәзір ашылғанда фонды күңгірттеу */
+    .sidebar.open ~ .sidebar-overlay {
+        display: block;
+    }
+
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        top: 50px;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0,0,0,0.4);
+        z-index: 998;
+    }
+
+    .main-content {
+        padding: 20px 15px;
+        width: 100%;
+    }
+
+    .task-actions {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+    .action-buttons-right {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}

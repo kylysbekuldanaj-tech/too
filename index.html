@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todoist Clone - HTML/JS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="mobile-header">
+        <button id="menu-toggle" class="menu-toggle-btn" onclick="toggleSidebar()">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="mobile-logo">Todoist</div>
+    </header>
+
+    <div class="todo-container">
+        <aside class="sidebar">
+            <div class="user-profile">
+                <div class="avatar">K</div>
+                <span class="user-email">Kylyshbekuldanai@gmail.com</span>
+            </div>
+
+            <nav class="menu">
+                <button class="menu-item active" id="btn-inbox" onclick="switchCategory('Входящие')">
+                    <i class="fa-solid fa-inbox" style="color: #3b82f6;"></i> Входящие
+                </button>
+                <button class="menu-item" id="btn-today" onclick="switchCategory('Сегодня')">
+                    <i class="fa-solid fa-calendar-day" style="color: #22c55e;"></i> Сегодня
+                </button>
+                <button class="menu-item" id="btn-upcoming" onclick="switchCategory('Предстоящие')">
+                    <i class="fa-solid fa-calendar-days" style="color: #a855f7;"></i> Предстоящие
+                </button>
+            </nav>
+
+            <div class="contact-section">
+                <p class="contact-title"><i class="fa-solid fa-headset"></i> Біздің байланыс</p>
+                <p class="contact-text">Сұрақтарыңыз немесе ұсыныстарыңыз болса, хабарласыңыз:</p>
+                <div class="social-links">
+                    <a href="https://wa.me/7XXXXXXXXXX" target="_blank" class="whatsapp-btn">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a href="https://t.me/your_telegram_username" target="_blank" class="telegram-btn">
+                        <i class="fa-brands fa-telegram"></i> Telegram
+                    </a>
+                </div>
+            </div>
+
+            <div class="logout-section">
+                <button class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Шығу</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <h2 id="current-category-title">Входящие</h2>
+
+            <div id="tasks-list" class="tasks-list"></div>
+
+            <div class="add-task-container">
+                <div class="input-wrapper">
+                    <input type="text" id="task-title" placeholder="Выучить 5 фраз на местно..." autocomplete="off">
+                    <button id="voice-btn" class="voice-btn" onclick="startVoiceRecognition()" title="Дауыспен енгізу">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+                </div>
+                
+                <input type="text" id="task-desc" placeholder="Описание" autocomplete="off">
+
+                <div class="task-actions">
+                    <div class="action-buttons-left">
+                        <button class="action-btn" onclick="document.getElementById('task-date').showPicker();">
+                            <i class="fa-solid fa-calendar"></i> <span id="lbl-date">Срок</span>
+                        </button>
+                        <input type="date" id="task-date" style="position:absolute; opacity:0; width:0; height:0;" onchange="updateDateLabel()">
+
+                        <button class="action-btn" onclick="document.getElementById('task-file').click();">
+                            <i class="fa-solid fa-paperclip"></i> <span id="lbl-file">Вложение</span>
+                        </button>
+                        <input type="file" id="task-file" style="display: none;" onchange="handleFileSelect(event)">
+
+                        <select id="task-priority" class="priority-select">
+                            <option value="Низкий">⚪ Приоритет: Төмен</option>
+                            <option value="Средний" selected>🔵 Приоритет: Орташа</option>
+                            <option value="Высокий">🔴 Приоритет: Жоғары</option>
+                        </select>
+                    </div>
+
+                    <div class="action-buttons-right">
+                        <button class="cancel-btn" onclick="clearForm()">Отмена</button>
+                        <button class="submit-btn" onclick="addNewTask()"><i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
